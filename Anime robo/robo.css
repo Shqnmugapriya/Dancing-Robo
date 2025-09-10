@@ -1,0 +1,165 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #eee;
+}
+
+.box {
+  width: 500px;
+  height: 500px;
+  background: #fff;
+  border: 1px solid #0b0b0b;
+  border-radius: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+}
+
+.robo {
+  position: absolute;
+  top: 80px;
+  width: 200px;
+  height: 250px;
+  justify-content: center;
+  align-items: center;
+}
+
+.upper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 120px;
+  background: rgb(226, 121, 219);
+  border-radius: 200px 200px 0 0;
+  transition: all 0.5s ease;
+}
+
+.left-eye, .right-eye {
+  position: absolute;
+  top: 50px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: white;
+}
+.left-eye { left: 40px; }
+.right-eye { right: 40px; }
+
+.stomach {
+  position: absolute;
+  top: 130px;
+  left: 0;
+  width: 200px;
+  height: 175px;
+  background: rgb(226, 121, 219);
+  border-radius: 40px;
+  transition: all 0.5s ease;
+}
+
+.left-arm, .right-arm {
+  position: absolute;
+  top: 100px;
+  width: 40px;
+  height: 150px;
+  background: rgb(226, 121, 219);
+  border-radius: 60px;
+  transition: all 0.5s ease;
+}
+.left-arm { 
+  left: -50px; 
+}
+.right-arm { 
+  right: -50px;
+ }
+
+.left-leg, .right-leg {
+  position: absolute;
+  bottom: -120px;
+  width: 45px;
+  height: 200px;
+  background: rgb(226, 121, 219);
+  border-radius: 40px;
+  transition: all 0.5s ease;
+}
+.left-leg { left: 50px; }
+.right-leg { right: 50px; }
+
+.box:hover .upper {
+  animation: zoom 2s infinite alternate ease-in-out;
+}
+.box:hover .stomach {
+  animation: stomachrotate 2s infinite linear;
+}
+.box:hover .left-arm {
+  animation: leftarmrotate 1s infinite linear;
+}
+.box:hover .right-arm {
+  animation: rightarmrotate 1s infinite linear;
+}
+.box:hover .left-leg {
+  animation: leftlegrotate 1s infinite linear;
+}
+.box:hover .right-leg {
+  animation: rightlegrotate 1s infinite linear;
+}
+
+@keyframes stomachrotate {
+  0%   { 
+    transform: rotate(0deg); 
+  }
+  50%  { 
+    transform: rotate(90deg); 
+  }
+  100% { 
+    transform: rotate(360deg);
+   }
+}
+
+@keyframes leftarmrotate {
+  0%   { 
+    transform: rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(90deg);
+   }
+}
+
+@keyframes rightarmrotate {
+  0%   {
+     transform: rotate(0deg); 
+    }
+  100% { 
+    transform: rotate(-90deg);
+   }
+}
+
+@keyframes leftlegrotate {
+  0%   { 
+    transform: rotate(0deg);
+   }
+  100% { 
+    transform: rotate(30deg); 
+  }
+}
+
+@keyframes rightlegrotate {
+  0%   { 
+    transform: rotate(0deg); 
+  }
+  100% {
+     transform: rotate(-30deg);
+     }
+}
+
+@keyframes zoom {
+  from { 
+    transform: scaleX(1); 
+  }
+  to   { 
+    transform: scaleX(1.15); 
+  }
+}
